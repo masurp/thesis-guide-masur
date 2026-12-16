@@ -1,3 +1,10 @@
 /.quarto/
 
 **/*.quarto_ipynb
+
+# Local PDF render artifacts
+index.aux
+index.log
+index.pdf
+index.tex
+index.toc

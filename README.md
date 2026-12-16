@@ -17,14 +17,11 @@ This guide covers:
 - R for data analysis
 - Submission, assessment, and graduation
 
-Available in **English** (full content) and **Dutch** (in progress).
-
 ## Project structure
 
 ```
 thesis-guide-masur/
-├── book/           # English source files (.qmd)
-├── book-nl/        # Dutch source files (.qmd, stubs)
+├── book/           # Source files (.qmd)
 ├── theme/          # SCSS theme + APA 7th CSL file
 ├── img/            # Logo and images
 └── .github/        # GitHub Actions workflow

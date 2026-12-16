@@ -3,7 +3,6 @@ _book/
 _book-tmp/
 /.quarto/
 book/.quarto/
-book-nl/.quarto/
 
 # Source PDFs (not for public repo)
 docs/
@@ -21,3 +20,6 @@ docs/
 # Editor
 .vscode/
 *.swp
+
+# Local agent/tool state
+.claude/
