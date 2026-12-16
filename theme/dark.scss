@@ -1,0 +1,38 @@
+/*-- scss:defaults --*/
+// MA Thesis Guide — dark mode base. Same type and hue, inverted ground; hues lift so contrast holds.
+// The ground is the CADC navy rotated towards teal (petrol), lightness held.
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap');
+
+$font-family-sans-serif: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif !default;
+
+$body-bg:        #032733 !default;
+$body-color:     #e8ecee !default;
+$primary:        #53c0cc !default;
+$link-color:     #71cfd9 !default;
+$link-hover-color: #a6e0e7 !default;
+
+$navbar-bg:      #032733 !default;
+$navbar-fg:      #aac2cc !default;
+$footer-bg:      #032733 !default;
+$footer-fg:      #7e9eab !default;
+$sidebar-bg:     #032733 !default;
+
+$border-color:   #224856 !default;
+$border-radius:  9px !default;
+
+$headings-font-weight: 700 !default;
+$h1-font-size:   2.9rem !default;
+$h2-font-size:   1.45rem !default;
+$h3-font-size:   1.15rem !default;
+
+$code-color:     #d0d9dd !default;
+$code-bg:        #051e27 !default;
+// Code BLOCKS are a separate variable from inline code; unset, they fall back
+// to Bootstrap's light grey under the dark syntax theme's pale text.
+$code-block-bg:  #04222c !default;
+
+// Wider side columns than Quarto's 250px default, so chapter titles and the
+// "on this page" list do not wrap at every other word.
+$grid-sidebar-width: 310px !default;
+$grid-margin-width:  290px !default;

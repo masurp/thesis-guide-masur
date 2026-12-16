@@ -1,0 +1,24 @@
+<script>
+// Quarto remembers the dark/light toggle in localStorage only over http(s). On
+// file:// URLs (opening _site/*.html directly) it deliberately forgets it, so
+// every new page starts light again. Persist it there too, under Quarto's own
+// key. This include sits before Quarto's script, so the setTimeout lets Quarto's
+// DOMContentLoaded handler, which defines the toggle, run first.
+(function () {
+  if (window.location.protocol !== "file:") return;
+  var KEY = "quarto-color-scheme";
+  window.document.addEventListener("DOMContentLoaded", function () { setTimeout(function () {
+    var toggle = window.quartoToggleColorScheme;
+    if (!toggle) return;
+    // On file:// Quarto starts every page in the default (light) scheme.
+    var dark = false;
+    try { dark = window.localStorage.getItem(KEY) === "alternate"; } catch (e) {}
+    if (dark) toggle();
+    window.quartoToggleColorScheme = function () {
+      toggle();
+      dark = !dark;
+      try { window.localStorage.setItem(KEY, dark ? "alternate" : "default"); } catch (e) {}
+    };
+  }, 0); });
+})();
+</script>

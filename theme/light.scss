@@ -1,0 +1,36 @@
+/*-- scss:defaults --*/
+// MA Thesis Guide — light mode base. Bootstrap variables only; shared rules live in theme.scss.
+// Same house system as the CADC (blue) and DSVAR (green) course sites; this one is teal.
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap');
+
+$font-family-sans-serif: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif !default;
+
+$body-bg:        #faf8f4 !default;
+$body-color:     #1a1a17 !default;
+$primary:        #007984 !default;   // oklch(0.52 0.10 205)
+$link-color:     #007984 !default;
+$link-hover-color: #005c66 !default;
+
+$navbar-bg:      #faf8f4 !default;
+$navbar-fg:      #3a3a34 !default;
+$footer-bg:      #faf8f4 !default;
+$footer-fg:      #7a7a70 !default;
+$sidebar-bg:     #faf8f4 !default;
+
+$border-color:   #e7e3d9 !default;
+$border-radius:  9px !default;
+
+$headings-font-weight: 700 !default;
+$h1-font-size:   2.9rem !default;
+$h2-font-size:   1.45rem !default;
+$h3-font-size:   1.15rem !default;
+
+$code-color:     #3a3a34 !default;
+$code-bg:        #f2f0ea !default;
+$code-block-bg:  #f3f0e9 !default;
+
+// Wider side columns than Quarto's 250px default, so chapter titles and the
+// "on this page" list do not wrap at every other word.
+$grid-sidebar-width: 310px !default;
+$grid-margin-width:  290px !default;

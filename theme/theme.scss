@@ -1,299 +1,456 @@
-/*-- scss:defaults --*/
-
-// VU Amsterdam brand colors
-$primary:    #238acc;
-$dark-blue:  #003D6B;
-$accent:     #E85C0D;
-$light-bg:   #f0f7fd;
-
-$link-color: $primary;
-$navbar-bg:  $primary;
-$navbar-fg:  #ffffff;
-
-// Typography
-$font-family-sans-serif: 'Inter', system-ui, -apple-system, sans-serif;
-$font-size-base:         1rem; // 16px
-$line-height-base:       1.6;
-
 /*-- scss:rules --*/
+/* ============================================================================
+   MA Thesis Guide design system — shared by light and dark.
 
-// Google Font import
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+   Ported from the CADC (masurp/cadc) and DSVAR (masurp/dsvar) course sites so
+   the three read as one family: Space Grotesk for everything, Newsreader italic
+   for the quiet voice (ledes, examples), a warm paper ground, hairlines instead
+   of boxes and shadows, and one primary hue carrying every interactive element.
+   CADC is VU blue, DSVAR VU green; this guide is teal at the same weight.
 
-// ── Headings ─────────────────────────────────────────────────────────────────
+   Differences from the course sites are structural, not stylistic: this is a
+   Quarto BOOK, so it also styles the docked sidebar, the chapter title block,
+   the page navigation and Quarto's own callouts (the course sites use their
+   own .cadc-note / .dsvar-note blocks instead).
+   ========================================================================= */
 
-h1, h1.title {
-  text-align: center;
-  font-weight: 700;
-  color: $dark-blue;
-  margin-top: 3rem !important;
-  margin-bottom: 2.5rem !important;
-  letter-spacing: -0.02em;
+:root {
+  --tg-primary:      #007984;   /* oklch(0.52 0.10 205) */
+  --tg-primary-deep: #005c66;
+
+  /* callout accents: one family plus one reserved warm colour */
+  --tg-note:      var(--tg-primary);
+  --tg-tip:       #44822f;   /* leaf green, kept apart from the teal */
+  --tg-warning:   #a86a12;   /* ochre        */
+  --tg-important: #b4472f;   /* DSVAR "bad"  */
+
+  /* neutrals */
+  --tg-paper:     #faf8f4;
+  --tg-surface:   #ffffff;
+  --tg-strip:     #f2f0ea;
+  --tg-hairline:  #e7e3d9;
+  --tg-border:    #e0dcd0;
+  --tg-ink:       #1a1a17;
+  --tg-ink-2:     #3a3a34;
+  --tg-ink-3:     #5a5a52;
+  --tg-muted:     #7a7a70;
+  --tg-faint:     #9a9a90;
+
+  --tg-r-sm: 7px;
+  --tg-r-md: 9px;
+  --tg-r-lg: 12px;
 }
 
-h2 {
-  font-weight: 700;
-  color: $dark-blue;
-  border-bottom: 2px solid $primary;
-  padding-bottom: 0.25em;
-  margin-top: 3.5rem;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.01em;
+body.quarto-dark {
+  --tg-primary:      #53c0cc;
+  --tg-primary-deep: #a6e0e7;
+
+  --tg-tip:       #8cc56f;
+  --tg-warning:   #e0aa55;
+  --tg-important: #e2846a;
+
+  --tg-paper:     #032733;
+  --tg-surface:   #0a3341;
+  --tg-strip:     #0a3341;
+  --tg-hairline:  #224856;
+  --tg-border:    #224856;
+  --tg-ink:       #e8ecee;
+  --tg-ink-2:     #cedadf;
+  --tg-ink-3:     #aac2cc;
+  --tg-muted:     #7898a5;
+  --tg-faint:     #61808c;
 }
 
-h3 {
-  font-weight: 600;
-  font-style: italic;
-  color: $dark-blue;
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-}
+html { scroll-behavior: smooth; }
 
-h4 {
-  font-weight: 600;
-  color: $accent;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-}
+/* ---------------------------------------------------------------- typography */
+/* Two voices. Running text, the thing you read for twenty minutes at a time, is
+   set in Newsreader; everything you scan or click (headings, sidebar, labels,
+   tables, buttons) stays in Space Grotesk, as on the course sites. */
 
-// ── Body text ─────────────────────────────────────────────────────────────────
+$tg-serif: "Newsreader", Georgia, "Times New Roman", serif;
 
-p, li {
+body { line-height: 1.6; }
+
+main p, main li, main dd, main dt {
+  font-family: $tg-serif;
+  font-size: 1.1rem;
   line-height: 1.6;
+  font-optical-sizing: auto;
+  color: var(--tg-ink-2);
+}
+main li { margin-bottom: .25rem; }
+
+/* The reading measure: about 75 characters a line. Quarto's grid gives the
+   text column up to ~860px, which is 100 characters of this serif; the column
+   is capped instead and centred between the sidebar and "On this page". */
+#quarto-document-content { max-width: 41rem; margin-inline: auto; width: 100%; }
+
+/* The title block, breadcrumbs and page navigation are interface, not prose. */
+#title-block-header p, .quarto-page-breadcrumbs, .quarto-page-breadcrumbs li,
+.page-navigation p, .tg-actions p {
+  font-family: var(--bs-body-font-family); font-size: inherit; line-height: inherit;
 }
 
-// ── Links ─────────────────────────────────────────────────────────────────────
+/* The welcome page's "Welcome" heading names it in the sidebar and the PDF; on
+   the page itself the book title above already says it. */
+section#welcome > h1:first-child {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+main li > p { margin-bottom: .25rem; }
+main strong { color: var(--tg-ink); font-weight: 600; }
 
-a {
-  color: $primary;
-  text-decoration: none;
-  transition: color 0.15s ease;
+h1, h2, h3, h4, h5, h6 { color: var(--tg-ink); letter-spacing: -.015em; }
+
+/* An even scale: title 2.5 → section 1.6 → subsection 1.22 → label */
+main h2 {
+  font-size: 1.6rem; line-height: 1.2;
+  margin-top: 3.4rem; margin-bottom: 1rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--tg-hairline);
+  letter-spacing: -.022em;
+}
+main h3 { font-size: 1.22rem; line-height: 1.3; margin-top: 2.4rem; margin-bottom: .6rem; letter-spacing: -.015em; }
+/* h4 is a label, not a fourth size of heading */
+main h4 {
+  font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--tg-muted); margin-top: 2rem; margin-bottom: .6rem;
 }
 
-a:hover {
-  color: $dark-blue;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+/* the chapter number reads as part of the heading, in the primary hue */
+.header-section-number { color: var(--tg-primary); font-weight: 500; margin-right: .2em; }
+main h2 .header-section-number { color: var(--tg-faint); }
+
+a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+main a:not(.nav-link):not(.btn) { text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--tg-primary) 35%, transparent); }
+main a:not(.nav-link):not(.btn):hover { text-decoration-color: currentColor; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--tg-primary); outline-offset: 3px; border-radius: 3px;
 }
 
-// Focus ring for accessibility
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid $primary;
-  outline-offset: 3px;
-  border-radius: 3px;
+::selection { background: color-mix(in oklab, var(--tg-primary) 22%, transparent); }
+
+/* ------------------------------------------------------------ chapter title */
+
+#title-block-header { margin-bottom: 1.6rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--tg-hairline); }
+#title-block-header .title,
+h1.title {
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -.028em;
+  margin: .9rem 0 0;
 }
+#title-block-header .quarto-title { margin-bottom: 0; }
+.quarto-title-banner { margin-bottom: 0; }
+main h1:not(.title) { font-size: clamp(1.7rem, 3vw, 2.2rem); letter-spacing: -.028em; margin: 2rem 0 1.4rem; }
 
-// ── Navbar ────────────────────────────────────────────────────────────────────
-
-.navbar {
-  background-color: $primary !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  padding-top: 0.4rem;
-  padding-bottom: 0.4rem;
+/* The welcome page is the only one with author/date meta: it gets the hero
+   treatment (big title, subtitle, one quiet byline) instead of a title block. */
+#title-block-header:has(.quarto-title-meta) { border-bottom: 0; margin-bottom: 1.2rem; padding-top: 1.6rem; }
+#title-block-header:has(.quarto-title-meta) .title {
+  font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1.02; letter-spacing: -.035em;
 }
-
-.navbar-brand,
-.navbar-nav .nav-link {
-  color: #ffffff !important;
+#title-block-header .subtitle {
+  font-size: .78rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--tg-muted); margin-top: 1rem;
 }
+.quarto-title-meta {
+  display: flex !important; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: .7rem;
+}
+.quarto-title-meta-heading { display: none; }
+.quarto-title-meta-contents, .quarto-title-meta-contents p { font-size: .88rem; color: var(--tg-muted); margin: 0; display: inline; }
+.quarto-title-meta > div:last-child .quarto-title-meta-contents::before { content: "Updated "; }
 
-// Navbar logo size
+/* ------------------------------------------------------------------- chrome */
+
+/* Bootstrap ships `.navbar-brand img { max-height: 24px }`, which beats a plain
+   height on specificity; hence `max-height: none`. */
+.navbar { border-bottom: 1px solid var(--tg-hairline); padding-block: .3rem; box-shadow: none; }
+.navbar-brand {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-weight: 700; letter-spacing: .02em; font-size: 1.2rem;
+}
+.navbar-brand img,
 .navbar-logo {
-  width: 120px !important;
-  height: auto !important;
-  max-height: none !important;
-  object-fit: contain !important;
+  height: 30px; max-height: none; width: auto; display: block;
+  filter: brightness(0);   // white mark -> near-black on the light navbar
+  opacity: .88;
 }
-
-// ── TOC spacing (right page TOC) ─────────────────────────────────────────────
-
-#TOC li {
-  margin-bottom: 0.15rem;
-}
-
-#TOC .nav-link {
-  padding-top: 0.1rem;
-  padding-bottom: 0.1rem;
-  line-height: 1.4;
-}
-
-// ── Left sidebar spacing ──────────────────────────────────────────────────────
-
-.sidebar-item .sidebar-item-container {
-  padding-top: 0.1rem;
-  padding-bottom: 0.1rem;
-}
-
-// ── Sidebar ───────────────────────────────────────────────────────────────────
-
-// Bold part headings in sidebar
-.sidebar-item-text.text-start .menu-text {
-  font-weight: 700;
-  color: $dark-blue;
-}
-
-// Active link: left border highlight
-.sidebar-item.active > .sidebar-item-text a,
-.sidebar-link.active {
-  color: $primary !important;
-  font-weight: 600;
-  background-color: $light-bg !important;
-  border-left: 3px solid $primary;
-  padding-left: 0.5rem;
-  margin-left: -0.5rem;
-}
-
-// ── Callouts ──────────────────────────────────────────────────────────────────
-
-.callout {
-  border-left: 4px solid $primary;
-  background-color: $light-bg;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-  margin: 1.5rem 0;
-}
-
-.callout.callout-tip {
-  border-left-color: #1a9e5c;
-  background-color: #f0faf5;
-}
-
-.callout.callout-warning {
-  border-left-color: #d97706;
-  background-color: #fffbeb;
-}
-
-.callout.callout-important {
-  border-left-color: #dc2626;
-  background-color: #fef2f2;
-}
-
-.callout.callout-note {
-  border-left-color: $primary;
-  background-color: $light-bg;
-}
-
-// ── Tables ────────────────────────────────────────────────────────────────────
-
-table {
-  font-size: 0.9em;
-  border-collapse: collapse;
-  width: 100%;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
-}
-
-thead {
-  background-color: $dark-blue;
-  color: #ffffff;
-}
-
-thead th {
-  padding: 0.65rem 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-tbody tr:nth-child(even) {
-  background-color: #f4f8fb;
-}
-
-tbody tr:hover {
-  background-color: #e8f3fb;
-  transition: background-color 0.15s ease;
-}
-
-tbody td {
-  padding: 0.55rem 0.85rem;
-}
-
-// ── Code blocks ───────────────────────────────────────────────────────────────
-
-pre.sourceCode {
-  border-left: 4px solid $primary;
-  border-radius: 8px;
-  background-color: #f8fafc;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
-  padding: 1rem 1.25rem;
-  font-size: 0.875em;
-}
-
-code {
-  font-size: 0.9em;
-  background-color: #f0f4f8;
-  padding: 0.15em 0.35em;
-  border-radius: 4px;
-  color: $dark-blue;
-}
-
-pre code {
-  background: none;
-  padding: 0;
-  color: inherit;
-}
-
-// ── Footer ────────────────────────────────────────────────────────────────────
+body.quarto-dark .navbar-brand img,
+body.quarto-dark .navbar-logo { filter: none; opacity: 1; }
 
 .nav-footer {
-  background-color: $dark-blue;
-  color: #ffffff;
-  font-size: 0.875em;
-  padding: 1rem 0;
+  border-top: 1px solid var(--tg-hairline);
+  font-size: .85rem; padding-block: 1rem;
+}
+/* Quarto sizes the footer columns at .825em of the bar; pin them so the size
+   set above is the size that lands. */
+.nav-footer .nav-footer-left,
+.nav-footer .nav-footer-center,
+.nav-footer .nav-footer-right { font-size: 1em; }
+.nav-footer a { color: var(--tg-ink-3); }
+.nav-footer a:hover { color: var(--tg-primary); }
+
+@media (max-width: 575.98px) {
+  .nav-footer { flex-direction: column; align-items: center; gap: .45rem; text-align: center; }
+  .nav-footer .nav-footer-left,
+  .nav-footer .nav-footer-center,
+  .nav-footer .nav-footer-right { text-align: center; flex: 0 0 auto; min-height: 0; margin-top: 0; }
 }
 
-.nav-footer a {
-  color: lighten($primary, 20%);
+/* ------------------------------------------------------------------ sidebar */
+
+#quarto-sidebar { border-right: 1px solid var(--tg-hairline); }
+.sidebar-title { font-weight: 700; letter-spacing: -.01em; }
+
+/* part headings become section labels, as on the course sites */
+.sidebar-item-section > .sidebar-item-container .menu-text,
+.sidebar-item-section > .sidebar-item-container .sidebar-item-text {
+  font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--tg-muted);
+}
+.sidebar-item-section { margin-top: 1.9rem; }
+.sidebar-item-section > .sidebar-item-container { margin-bottom: .45rem; }
+.sidebar-item-section:first-child { margin-top: 0; }
+
+#quarto-sidebar .sidebar-menu-container { padding-inline: .6rem 1rem; }
+.sidebar-item .sidebar-item-container { padding-block: .12rem; }
+.sidebar-item-section .sidebar-section > .sidebar-item + .sidebar-item { margin-top: .3rem; }
+.sidebar-link { font-size: .92rem; line-height: 1.4; color: var(--tg-ink-3); border-radius: var(--tg-r-sm); padding-block: .2rem; }
+.sidebar-link:hover { color: var(--tg-primary); }
+.sidebar-link .chapter-number { color: var(--tg-faint); font-variant-numeric: tabular-nums; margin-right: .2em; }
+
+.sidebar-link.active,
+.sidebar-item.active > .sidebar-item-text a {
+  color: var(--tg-primary) !important;
+  font-weight: 700;
+  border-left: 3px solid var(--tg-primary);
+  border-radius: 0 var(--tg-r-sm) var(--tg-r-sm) 0;
+  background: color-mix(in oklab, var(--tg-primary) 7%, transparent);
+  padding-left: .55rem;
+}
+.sidebar-link.active .chapter-number { color: inherit; }
+
+/* ---------------------------------------------------------- "on this page" */
+
+#toc-title,
+.sidebar nav[role="doc-toc"] h2 {
+  font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--tg-muted); border: 0;
+}
+#quarto-margin-sidebar { padding-left: 1.4rem; }
+/* spacing lives inside the links, so the guide line on the left stays unbroken */
+#TOC li { margin-bottom: 0; }
+#TOC .nav-link { font-size: .86rem; padding-block: .38rem; line-height: 1.45; color: var(--tg-ink-3); }
+#toc-title { margin-bottom: .9rem; }
+#TOC .nav-link.active { color: var(--tg-primary); border-left-color: var(--tg-primary); font-weight: 500; }
+.toc-actions a { color: var(--tg-muted); font-size: .82rem; }
+.toc-actions a:hover { color: var(--tg-primary); }
+
+/* ------------------------------------------------ previous / next chapter */
+
+.page-navigation { border-top: 1px solid var(--tg-hairline); padding-top: 1.4rem; margin-top: 3rem; }
+.page-navigation a { text-decoration: none !important; }
+.nav-page .nav-page-text { font-weight: 500; }
+.nav-page .chapter-number { color: var(--tg-faint); }
+
+/* ------------------------------------------------------------------ callouts */
+/* Quarto's callouts redrawn as the course sites' .cadc-note: a 3px rule, a 5%
+   tint of its accent over the surface, a small spaced label, no icon box. */
+
+.callout {
+  --tg-accent: var(--tg-note);
+  border: 0 !important;
+  border-left: 3px solid var(--tg-accent) !important;
+  border-radius: 0 var(--tg-r-sm) var(--tg-r-sm) 0 !important;
+  background: color-mix(in oklab, var(--tg-accent) 5%, var(--tg-surface)) !important;
+  box-shadow: none !important;
+  margin: 1.6rem 0;
+}
+.callout.callout-tip       { --tg-accent: var(--tg-tip); }
+.callout.callout-warning,
+.callout.callout-caution   { --tg-accent: var(--tg-warning); }
+.callout.callout-important { --tg-accent: var(--tg-important); }
+
+.callout .callout-header,
+.callout.callout-style-default .callout-header {
+  background: transparent !important; border: 0 !important;
+  padding-top: .85rem;
+}
+.callout .callout-title-container,
+.callout .callout-header .callout-title-container {
+  font-size: .98rem; font-weight: 700; letter-spacing: -.005em;
+  color: var(--tg-accent);
+}
+.callout .callout-icon-container { display: none; }
+.callout .callout-body-container,
+.callout .callout-body { color: var(--tg-ink-2); }
+main .callout p, main .callout li { font-size: 1rem; line-height: 1.55; }
+.callout .callout-body-container p:last-child,
+.callout .callout-body p:last-child { margin-bottom: .2rem; }
+.callout li::marker { color: var(--tg-accent); }
+
+/* ---------------------------------------------------------------- examples */
+/* Every blockquote in the guide is a worked example (a hypothesis, an AI
+   statement, a reference), so it reads as a sheet set into the page, in the
+   serif that the course sites reserve for their quiet voice. */
+
+main blockquote,
+main .blockquote {
+  margin: 1.4rem 0;
+  padding: .9rem 1.2rem;
+  border-left: 3px solid color-mix(in oklab, var(--tg-primary) 45%, transparent);
+  background: color-mix(in oklab, var(--tg-primary) 4%, var(--tg-surface));
+  border-radius: 0 var(--tg-r-sm) var(--tg-r-sm) 0;
+  color: var(--tg-ink-2);
+}
+main blockquote p, main blockquote li { font-size: 1.02rem; line-height: 1.55; }
+main blockquote p { color: inherit; }
+main blockquote p:last-child { margin-bottom: 0; }
+
+/* ------------------------------------------------------------------- tables */
+/* A table you read, not scan: hairline rows, no zebra, no filled header. */
+
+main table,
+main .table {
+  font-size: .92rem; width: 100%;
+  border-collapse: collapse;
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: color-mix(in oklab, var(--tg-primary) 5%, transparent);
+}
+main table thead th {
+  font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--tg-muted); background: transparent;
+  border-bottom: 1.5px solid var(--tg-border) !important;
+  padding: .55rem .75rem;
+}
+main table td, main table td p, main table td li {
+  font-family: var(--bs-body-font-family); font-size: .92rem; line-height: 1.5;
+}
+main table td {
+  padding: .6rem .75rem; color: var(--tg-ink-2);
+  border-bottom: 1px solid var(--tg-hairline);
+  vertical-align: top;
+}
+main table td:first-child { color: var(--tg-ink); font-weight: 500; }
+main table tbody tr:last-child td { border-bottom: 0; }
+
+/* -------------------------------------------------------------------- code */
+
+pre.sourceCode,
+div.sourceCode {
+  border: 1px solid var(--tg-hairline);
+  border-radius: var(--tg-r-md);
+  font-size: .86rem;
+}
+pre.sourceCode { padding: .9rem 1.1rem; }
+main :not(pre) > code {
+  font-size: .88em; padding: .12em .38em; border-radius: 5px;
+  color: var(--tg-ink-2);
 }
 
-.nav-footer a:hover {
-  color: #ffffff;
+/* ---------------------------------------------------------------- figures */
+
+main figure img, main .figure img { border-radius: var(--tg-r-md); }
+.figure-caption, figcaption { font-size: .85rem; color: var(--tg-muted); }
+
+/* ============================================================================
+   Page vocabulary (used on the welcome page). Written as fenced divs, so in the
+   PDF they degrade to plain paragraphs.
+   ========================================================================= */
+
+.tg-eyebrow {
+  font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--tg-muted); margin-bottom: 1.1rem;
+}
+.tg-lede { max-width: 60ch; }
+main .tg-lede p { font-size: 1.3rem; line-height: 1.45; color: var(--tg-ink-2); letter-spacing: -.005em; }
+
+.tg-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.8rem 0 2.8rem; }
+main .tg-actions p { display: contents; }
+.tg-section-label {
+  font-size: .75rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--tg-muted); margin: 3rem 0 1.2rem;
 }
 
-// ── Author/date block on index page ──────────────────────────────────────────
+/* a numbered sequence (the five parts), after DSVAR's .dsvar-stage */
+.tg-stages { margin: .4rem 0 2.6rem; }
+.tg-stage {
+  position: relative;
+  display: grid; grid-template-columns: 3rem 1fr; column-gap: 1.2rem;
+  padding: 1.15rem .9rem 1.15rem 0; border-top: 1px solid var(--tg-hairline);
+  transition: background .15s ease;
+}
+.tg-stage:last-child { border-bottom: 1px solid var(--tg-hairline); }
+.tg-stage > * { grid-column: 2; }
+.tg-stage > p:first-child { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+.tg-stage__n {
+  display: block; font-size: 1.5rem; font-weight: 700; line-height: 1.1;
+  letter-spacing: -.03em; color: var(--tg-primary); font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+main .tg-stage p { margin: .3rem 0 0; font-size: 1rem; line-height: 1.55; color: var(--tg-ink-3); max-width: 62ch; }
+.tg-stage strong, .tg-stage__n { font-family: var(--bs-body-font-family); }
+.tg-stage p:nth-child(2) { margin-top: 0; }
+.tg-stage strong, .tg-stage strong a { font-weight: 700; }
+.tg-stage strong { font-size: 1.1rem; letter-spacing: -.015em; }
+.tg-stage strong a { color: var(--tg-ink); text-decoration: none !important; }
+.tg-stage strong a::after { content: " \2192"; color: var(--tg-primary); opacity: 0; transition: opacity .15s ease; }
+/* the whole row is the link: the title's link stretches over it */
+.tg-stage strong a::before { content: ""; position: absolute; inset: 0; }
+.tg-stage:hover { background: color-mix(in oklab, var(--tg-primary) 4%, transparent); }
+.tg-stage:hover strong a { color: var(--tg-primary); }
+.tg-stage:hover strong a::after { opacity: 1; }
 
-.quarto-title-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  color: #555;
-  font-size: 0.95em;
+/* a call to action */
+.tg-cta {
+  display: inline-flex; align-items: center; gap: .55rem;
+  background: var(--tg-primary); color: #fff !important;
+  font-weight: 500; font-size: .95rem;
+  padding: .75rem 1.3rem; border-radius: var(--tg-r-md);
+  text-decoration: none !important;
+  transition: background .15s ease;
+}
+.tg-cta:hover { background: var(--tg-primary-deep); color: #fff !important; }
+main .tg-cta { font-family: var(--bs-body-font-family); text-decoration: none !important; }
+main .tg-cta::after { content: "\2192"; }
+.tg-cta--quiet { background: transparent; color: var(--tg-ink) !important; border: 1px solid var(--tg-border); }
+.tg-cta--quiet:hover { background: var(--tg-strip); color: var(--tg-primary) !important; border-color: var(--tg-primary); }
+body.quarto-dark .tg-cta--quiet, body.quarto-dark .tg-cta--quiet:hover { color: var(--tg-ink) !important; }
+body.quarto-dark .tg-cta:not(.tg-cta--quiet), body.quarto-dark .tg-cta:not(.tg-cta--quiet):hover { color: #032733 !important; }
+
+/* a fenced div's text arrives wrapped in a <p>; hand it back to the container */
+.tg-eyebrow > p, .tg-section-label > p {
+  margin: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit;
 }
 
-// ── Page centering ────────────────────────────────────────────────────────────
+/* ----------------------------------------------------- the trajectory graphic */
+/* Inline SVG on the welcome page, coloured from the theme so it follows dark
+   mode. Workload is drawn as area height: a sliver in P4, full from April. */
 
-#quarto-content,
-.quarto-container {
-  max-width: 1400px;
-  margin-left: auto;
-  margin-right: auto;
-}
+.tg-trajectory { margin: 0 0 3rem; padding: 1.2rem 1rem .9rem; background: var(--tg-surface);
+  border: 1px solid var(--tg-hairline); border-radius: var(--tg-r-lg); overflow-x: auto; }
+.tg-trajectory svg { display: block; width: 100%; min-width: 640px; height: auto;
+  font-family: var(--bs-body-font-family); }
+.tg-trajectory figcaption { font-size: .85rem; color: var(--tg-muted); margin: .7rem .4rem 0; }
+.tg-trajectory figcaption a { color: inherit; }
 
-// ── Misc ──────────────────────────────────────────────────────────────────────
-
-// Download button label
-.quarto-secondary-nav-title {
-  color: $dark-blue;
-}
-
-// Smooth scroll
-html {
-  scroll-behavior: smooth;
-}
-
-// ── Dark mode ─────────────────────────────────────────────────────────────────
-
-@media (prefers-color-scheme: dark) {
-  h1, h2, h3 { color: $primary; }
-  h2 { border-bottom-color: $primary; }
-  a { color: $primary; }
-  a:hover { color: #ffffff; }
-  pre.sourceCode { background-color: #1e293b; }
-  code { background-color: #1e293b; color: #e2e8f0; }
-  tbody tr:nth-child(even) { background-color: rgba(255,255,255,0.05); }
-  tbody tr:hover { background-color: rgba(255,255,255,0.08); }
-}
+.tg-tr__phase text { font-size: 18px; font-weight: 700; fill: var(--tg-ink); }
+.tg-tr__p { fill: var(--tg-primary); }
+.tg-tr__bracket path { fill: none; stroke: var(--tg-border); stroke-width: 1.5; }
+.tg-tr__month text { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; fill: var(--tg-faint); }
+.tg-tr__grid path { stroke: var(--tg-hairline); stroke-width: 1; stroke-dasharray: 2 4; }
+.tg-tr__load { fill: color-mix(in oklab, var(--tg-primary) 14%, transparent); }
+.tg-tr__load-edge { fill: none; stroke: var(--tg-primary); stroke-width: 2; }
+.tg-tr__axis { stroke: var(--tg-ink-3); stroke-width: 1.5; }
+.tg-tr__note { font-size: 15px; fill: var(--tg-muted); }
+.tg-tr__note--in { fill: var(--tg-primary); font-weight: 700; }
+.tg-tr__ms line { stroke: var(--tg-border); stroke-width: 1.5; }
+.tg-tr__ms circle, .tg-tr__ms rect { fill: var(--tg-surface); stroke: var(--tg-primary); stroke-width: 2.5; }
+.tg-tr__ms--gate rect { fill: var(--tg-important); stroke: var(--tg-important); }
+.tg-tr__ms--end circle { fill: var(--tg-primary); }
+.tg-tr__t { font-size: 17px; font-weight: 700; fill: var(--tg-ink); }
+.tg-tr__s { font-size: 14.5px; fill: var(--tg-muted); }
