@@ -4,7 +4,7 @@ project:
 
 book:
   title: "MA Thesis Guide"
-  subtitle: ""
+  subtitle: "MA Communication Science · Vrije Universiteit Amsterdam"
   author: "Philipp Masur"
   date: today
   date-format: "MMMM D, YYYY"
@@ -15,9 +15,10 @@ book:
   downloads: [pdf, epub]
 
   navbar:
-    logo: img/logo.png
-    logo-alt: "VU Amsterdam"
-    title: false
+    logo: img/vu-logo-white.png
+    logo-alt: "Vrije Universiteit Amsterdam"
+    title: "MA Thesis Guide"
+    pinned: true
 
   sidebar:
     style: docked
@@ -65,14 +66,20 @@ book:
 
 format:
   html:
-    theme: [cosmo, ../theme/theme.scss]
+    theme:
+      light: [cosmo, ../theme/light.scss, ../theme/theme.scss]
+      dark:  [cosmo, ../theme/dark.scss,  ../theme/theme.scss]
+    # Keeps the dark/light choice across pages when _book is opened as files.
+    include-after-body: ../theme/color-scheme.html
+    smooth-scroll: true
     toc: true
     toc-depth: 3
     toc-title: "On this page"
     link-external-icon: true
     link-external-newwindow: true
     number-sections: true
-    number-depth: 3
+    # Numbers stop at the section level on the web; the PDF keeps three levels.
+    number-depth: 2
     code-copy: true
   pdf:
     documentclass: scrbook
@@ -82,12 +89,17 @@ format:
     toc: true
     number-sections: true
     colorlinks: true
-    linkcolor: vuDarkBlue
-    urlcolor: vuBlue
+    linkcolor: tgPrimaryDeep
+    urlcolor: tgPrimary
     header-includes: |
       \usepackage{xcolor}
-      \definecolor{vuBlue}{HTML}{00A6D6}
-      \definecolor{vuDarkBlue}{HTML}{003D6B}
+      \definecolor{tgPrimary}{HTML}{007984}
+      \definecolor{tgPrimaryDeep}{HTML}{005C66}
+
+# Examples written wholly in italics (*"..."*) inside a blockquote are set
+# upright: the example styling already marks them as quoted.
+filters:
+  - ../theme/upright-examples.lua
 
 bibliography: references.bib
 csl: ../theme/apa.csl

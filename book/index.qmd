@@ -1,10 +1,79 @@
 # Welcome {.unnumbered}
 
-::: {.content-visible when-format="html"}
-![](https://corrinemalcolm.com/wp-content/uploads/2017/04/phd050115s.gif){fig-align="center"}
+::: {.tg-lede}
+Welcome to my **MA Thesis Guide for students of Communication Science** at the Vrije Universiteit Amsterdam. I designed this website to support you throughout your master's thesis project. Topics range from choosing a topic all the way to submitting your final version. It can be a somewhat daunting project and my hope is that this will help your sail smoothly through it.
 :::
 
-Welcome to my **MA Thesis Guide for students of Communication Science** at the Vrije Universiteit Amsterdam. I designed this website to support you throughout your master's thesis project. Topics range from choosing a topic all the way to submitting your final version. It can be a somewhat daunting project and my hope is that this will help your sail smoothly through it.
+::: {.tg-actions}
+[Start with the thesis trajectory](trajectory.qmd){.tg-cta} [Key deadlines](timeline.qmd){.tg-cta .tg-cta--quiet}
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<figure class="tg-trajectory" aria-labelledby="tg-trajectory-cap">
+<svg viewBox="0 0 960 305" role="img" aria-label="The thesis trajectory from February to June: preparation in period 4 at about four hours a week, ending with the thesis plan; then full-time research and writing in period 5 with the research proposal as a go/no-go moment, the ethics check and methodology, and data collection and analysis; then finalising in period 6 with a complete draft in early June and the final thesis at the end of June.">
+  <!-- phases -->
+  <g class="tg-tr__phase">
+    <text x="212" y="20" text-anchor="middle"><tspan class="tg-tr__p">P4</tspan> Preparation</text>
+    <text x="564" y="20" text-anchor="middle"><tspan class="tg-tr__p">P5</tspan> Research &amp; writing</text>
+    <text x="834" y="20" text-anchor="middle"><tspan class="tg-tr__p">P6</tspan> Finalising</text>
+  </g>
+  <g class="tg-tr__bracket">
+    <path d="M44 40 V33 H380 V40"/>
+    <path d="M396 40 V33 H736 V40"/>
+    <path d="M752 40 V33 H916 V40"/>
+  </g>
+  <!-- months -->
+  <g class="tg-tr__month">
+    <text x="44" y="66">Feb</text><text x="220" y="66">Mar</text><text x="396" y="66">Apr</text>
+    <text x="572" y="66">May</text><text x="748" y="66">Jun</text>
+  </g>
+  <g class="tg-tr__grid">
+    <path d="M216 76 V170 M392 76 V170 M568 76 V170 M744 76 V170"/>
+  </g>
+  <!-- workload: about 4 h a week in P4, full time from April -->
+  <path class="tg-tr__load" d="M40 170 V150 H392 C410 150 404 92 430 92 H920 V170 Z"/>
+  <path class="tg-tr__load-edge" d="M40 150 H392 C410 150 404 92 430 92 H920"/>
+  <text class="tg-tr__note" x="48" y="140">about 4 hours a week</text>
+  <text class="tg-tr__note tg-tr__note--in" x="446" y="120">full time</text>
+  <line class="tg-tr__axis" x1="40" y1="170" x2="920" y2="170"/>
+  <!-- milestones: row 1 -->
+  <g class="tg-tr__ms">
+    <line x1="384" y1="170" x2="384" y2="190"/><circle cx="384" cy="170" r="6"/>
+    <text x="392" y="210" text-anchor="end" class="tg-tr__t">Thesis plan</text>
+    <text x="392" y="230" text-anchor="end" class="tg-tr__s">end of P4</text>
+  </g>
+  <g class="tg-tr__ms">
+    <line x1="580" y1="170" x2="580" y2="190"/><circle cx="580" cy="170" r="6"/>
+    <text x="580" y="210" text-anchor="middle" class="tg-tr__t">Ethics &amp; methodology</text>
+    <text x="580" y="230" text-anchor="middle" class="tg-tr__s">before data collection</text>
+  </g>
+  <g class="tg-tr__ms">
+    <line x1="772" y1="170" x2="772" y2="190"/><circle cx="772" cy="170" r="6"/>
+    <text x="772" y="210" text-anchor="middle" class="tg-tr__t">Complete draft</text>
+    <text x="772" y="230" text-anchor="middle" class="tg-tr__s">early June</text>
+  </g>
+  <!-- milestones: row 2 -->
+  <g class="tg-tr__ms tg-tr__ms--gate">
+    <line x1="468" y1="170" x2="468" y2="250"/><rect x="461" y="163" width="14" height="14" transform="rotate(45 468 170)"/>
+    <text x="468" y="270" text-anchor="middle" class="tg-tr__t">Research proposal</text>
+    <text x="468" y="290" text-anchor="middle" class="tg-tr__s">go / no-go, mid April</text>
+  </g>
+  <g class="tg-tr__ms">
+    <line x1="690" y1="170" x2="690" y2="250"/><circle cx="690" cy="170" r="6"/>
+    <text x="690" y="270" text-anchor="middle" class="tg-tr__t">Data &amp; analysis</text>
+    <text x="690" y="290" text-anchor="middle" class="tg-tr__s">late April to May</text>
+  </g>
+  <g class="tg-tr__ms tg-tr__ms--end">
+    <line x1="912" y1="170" x2="912" y2="250"/><circle cx="912" cy="170" r="8"/>
+    <text x="920" y="270" text-anchor="end" class="tg-tr__t">Final thesis</text>
+    <text x="920" y="290" text-anchor="end" class="tg-tr__s">end of June</text>
+  </g>
+</svg>
+<figcaption id="tg-trajectory-cap">The February track. The September track takes the same steps from September to January; exact dates are in <a href="timeline.html">Timeline &amp; Key Deadlines</a>.</figcaption>
+</figure>
+```
+:::
 
 This guide brings together information from several official documents (e.g., the thesis manual, writing guidelines, and departmental AI policy) and many more resources (e.g., github repositories that I helped creating) in hopefully one accessible, more searchable, and digestible format. Use it alongside my feedback during our supervision sessions as well as the general resources on Canvas (in case of doubt, check those carefully).
 
@@ -12,11 +81,47 @@ This guide brings together information from several official documents (e.g., th
 
 This guide is organized into five parts:
 
-1.  **Getting Started**: Here you can find MA thesis course details, the thesis trajectory, key deadlines, how I envision the supervision.
-2.  **The Research Process**: How to move from research question to design, while taking ethics and data management into account, as well as and how to write the 2-page thesis plan and good research proposal (the first deliverables!)
-3.  **Writing Your Thesis**: A the core of this guide, you'll find section-by-section writing requirements and tips
-4.  **Academic Practices**: Here, you'll find general information about how to do a proper literature search, implement APA-conform citation and reference lists, engage with open science, AI tools, and using R for statistical analysis
-5.  **Submission & Graduation**: Finally, you'll also find information about submitting, grading, resits, and the final graduation
+::: {.tg-stages}
+::: {.tg-stage}
+[01]{.tg-stage__n}
+
+**[Getting Started](getting-started.qmd)**
+
+Here you can find MA thesis course details, the thesis trajectory, key deadlines, how I envision the supervision.
+:::
+
+::: {.tg-stage}
+[02]{.tg-stage__n}
+
+**[The Research Process](research-question.qmd)**
+
+How to move from research question to design, while taking ethics and data management into account, as well as and how to write the 2-page thesis plan and good research proposal (the first deliverables!)
+:::
+
+::: {.tg-stage}
+[03]{.tg-stage__n}
+
+**[Writing Your Thesis](thesis-structure.qmd)**
+
+At the core of this guide, you'll find section-by-section writing requirements and tips
+:::
+
+::: {.tg-stage}
+[04]{.tg-stage__n}
+
+**[Academic Practices](ai-tools.qmd)**
+
+Here, you'll find general information about how to do a proper literature search, implement APA-conform citation and reference lists, engage with open science, AI tools, and using R for statistical analysis
+:::
+
+::: {.tg-stage}
+[05]{.tg-stage__n}
+
+**[Submission & Graduation](assessment.qmd)**
+
+Finally, you'll also find information about submitting, grading, resits, and the final graduation
+:::
+:::
 
 Use the sidebar to navigate and the search bar to find specific topics. You can also download the full guide as a PDF using the buttons in the top-right corner.
 
