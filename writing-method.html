@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -27,7 +30,6 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -37,14 +39,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="./writing-intro-theory.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-08a5c36b55fd1a51d38bbe330105d6a3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-50d9da91ff472d6385697f1b701fa423.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8695dc5bbc86fcf393c3b654a603607f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-50d9da91ff472d6385697f1b701fa423.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -72,23 +79,197 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./img/logo.png" alt="VU Amsterdam" class="navbar-logo light-content">
-    <img src="./img/logo.png" alt="VU Amsterdam" class="navbar-logo dark-content">
+    <img src="./img/vu-logo-white.png" alt="Vrije Universiteit Amsterdam" class="navbar-logo light-content">
+    <img src="./img/vu-logo-white.png" alt="Vrije Universiteit Amsterdam" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">MA Thesis Guide</span>
     </a>
   </div>
-        <div class="quarto-navbar-tools tools-end">
+        <div class="quarto-navbar-tools tools-wide tools-end">
     <a href="https://github.com/masurp/thesis-guide-masur" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
     <div class="dropdown">
       <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
@@ -107,17 +288,18 @@ ul.task-list li input[type="checkbox"] {
           </li>
       </ul>
     </div>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
           <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./thesis-structure.html">Writing Your Thesis</a></li><li class="breadcrumb-item"><a href="./writing-method.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Method Chapter</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./thesis-structure.html">Writing Your Thesis</a></li><li class="breadcrumb-item"><a href="./writing-method.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Method Chapter</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -128,7 +310,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
         <div id="quarto-search" class="" title="Search"></div>
@@ -144,13 +326,10 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Getting Started</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Getting Started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
@@ -179,13 +358,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">The Research Process</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The Research Process</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./research-question.html" class="sidebar-item-text sidebar-link">
@@ -220,13 +396,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Writing Your Thesis</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Writing Your Thesis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./thesis-structure.html" class="sidebar-item-text sidebar-link">
@@ -261,13 +434,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Academic Practices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Academic Practices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ai-tools.html" class="sidebar-item-text sidebar-link">
@@ -302,13 +472,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Submission &amp; Graduation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Submission &amp; Graduation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./assessment.html" class="sidebar-item-text sidebar-link">
@@ -329,45 +496,46 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
   <li><a href="#quantitative-research-survey-and-experiment" id="toc-quantitative-research-survey-and-experiment" class="nav-link active" data-scroll-target="#quantitative-research-survey-and-experiment"><span class="header-section-number">12.1</span> Quantitative research (survey and experiment)</a>
   <ul class="collapse">
-  <li><a href="#sample-and-participants" id="toc-sample-and-participants" class="nav-link" data-scroll-target="#sample-and-participants"><span class="header-section-number">12.1.1</span> Sample and Participants</a></li>
-  <li><a href="#design" id="toc-design" class="nav-link" data-scroll-target="#design"><span class="header-section-number">12.1.2</span> Design</a></li>
-  <li><a href="#procedure" id="toc-procedure" class="nav-link" data-scroll-target="#procedure"><span class="header-section-number">12.1.3</span> Procedure</a></li>
-  <li><a href="#materials" id="toc-materials" class="nav-link" data-scroll-target="#materials"><span class="header-section-number">12.1.4</span> Materials</a></li>
-  <li><a href="#measures" id="toc-measures" class="nav-link" data-scroll-target="#measures"><span class="header-section-number">12.1.5</span> Measures</a></li>
+  <li><a href="#sample-and-participants" id="toc-sample-and-participants" class="nav-link" data-scroll-target="#sample-and-participants">Sample and Participants</a></li>
+  <li><a href="#design" id="toc-design" class="nav-link" data-scroll-target="#design">Design</a></li>
+  <li><a href="#procedure" id="toc-procedure" class="nav-link" data-scroll-target="#procedure">Procedure</a></li>
+  <li><a href="#materials" id="toc-materials" class="nav-link" data-scroll-target="#materials">Materials</a></li>
+  <li><a href="#measures" id="toc-measures" class="nav-link" data-scroll-target="#measures">Measures</a></li>
   </ul></li>
   <li><a href="#content-analysis" id="toc-content-analysis" class="nav-link" data-scroll-target="#content-analysis"><span class="header-section-number">12.2</span> Content analysis</a>
   <ul class="collapse">
-  <li><a href="#research-design" id="toc-research-design" class="nav-link" data-scroll-target="#research-design"><span class="header-section-number">12.2.1</span> Research design</a></li>
-  <li><a href="#corpus-and-sampling" id="toc-corpus-and-sampling" class="nav-link" data-scroll-target="#corpus-and-sampling"><span class="header-section-number">12.2.2</span> Corpus and sampling</a></li>
-  <li><a href="#unit-of-analysis" id="toc-unit-of-analysis" class="nav-link" data-scroll-target="#unit-of-analysis"><span class="header-section-number">12.2.3</span> Unit of analysis</a></li>
-  <li><a href="#coding-approach" id="toc-coding-approach" class="nav-link" data-scroll-target="#coding-approach"><span class="header-section-number">12.2.4</span> Coding approach</a></li>
-  <li><a href="#reliability-and-validation" id="toc-reliability-and-validation" class="nav-link" data-scroll-target="#reliability-and-validation"><span class="header-section-number">12.2.5</span> Reliability and validation</a></li>
-  <li><a href="#reporting-checklist" id="toc-reporting-checklist" class="nav-link" data-scroll-target="#reporting-checklist"><span class="header-section-number">12.2.6</span> Reporting checklist</a></li>
+  <li><a href="#research-design" id="toc-research-design" class="nav-link" data-scroll-target="#research-design">Research design</a></li>
+  <li><a href="#corpus-and-sampling" id="toc-corpus-and-sampling" class="nav-link" data-scroll-target="#corpus-and-sampling">Corpus and sampling</a></li>
+  <li><a href="#unit-of-analysis" id="toc-unit-of-analysis" class="nav-link" data-scroll-target="#unit-of-analysis">Unit of analysis</a></li>
+  <li><a href="#coding-approach" id="toc-coding-approach" class="nav-link" data-scroll-target="#coding-approach">Coding approach</a></li>
+  <li><a href="#reliability-and-validation" id="toc-reliability-and-validation" class="nav-link" data-scroll-target="#reliability-and-validation">Reliability and validation</a></li>
+  <li><a href="#reporting-checklist" id="toc-reporting-checklist" class="nav-link" data-scroll-target="#reporting-checklist">Reporting checklist</a></li>
   </ul></li>
   <li><a href="#qualitative-research" id="toc-qualitative-research" class="nav-link" data-scroll-target="#qualitative-research"><span class="header-section-number">12.3</span> Qualitative research</a>
   <ul class="collapse">
-  <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology"><span class="header-section-number">12.3.1</span> Methodology</a></li>
-  <li><a href="#participants-and-sampling" id="toc-participants-and-sampling" class="nav-link" data-scroll-target="#participants-and-sampling"><span class="header-section-number">12.3.2</span> Participants and sampling</a></li>
-  <li><a href="#data-collection" id="toc-data-collection" class="nav-link" data-scroll-target="#data-collection"><span class="header-section-number">12.3.3</span> Data collection</a></li>
-  <li><a href="#data-analysis" id="toc-data-analysis" class="nav-link" data-scroll-target="#data-analysis"><span class="header-section-number">12.3.4</span> Data analysis</a></li>
-  <li><a href="#trustworthiness-and-reflexivity" id="toc-trustworthiness-and-reflexivity" class="nav-link" data-scroll-target="#trustworthiness-and-reflexivity"><span class="header-section-number">12.3.5</span> Trustworthiness and reflexivity</a></li>
-  <li><a href="#ethical-considerations" id="toc-ethical-considerations" class="nav-link" data-scroll-target="#ethical-considerations"><span class="header-section-number">12.3.6</span> Ethical considerations</a></li>
-  <li><a href="#reporting-checklist-1" id="toc-reporting-checklist-1" class="nav-link" data-scroll-target="#reporting-checklist-1"><span class="header-section-number">12.3.7</span> Reporting checklist</a></li>
+  <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology">Methodology</a></li>
+  <li><a href="#participants-and-sampling" id="toc-participants-and-sampling" class="nav-link" data-scroll-target="#participants-and-sampling">Participants and sampling</a></li>
+  <li><a href="#data-collection" id="toc-data-collection" class="nav-link" data-scroll-target="#data-collection">Data collection</a></li>
+  <li><a href="#data-analysis" id="toc-data-analysis" class="nav-link" data-scroll-target="#data-analysis">Data analysis</a></li>
+  <li><a href="#trustworthiness-and-reflexivity" id="toc-trustworthiness-and-reflexivity" class="nav-link" data-scroll-target="#trustworthiness-and-reflexivity">Trustworthiness and reflexivity</a></li>
+  <li><a href="#ethical-considerations" id="toc-ethical-considerations" class="nav-link" data-scroll-target="#ethical-considerations">Ethical considerations</a></li>
+  <li><a href="#reporting-checklist-1" id="toc-reporting-checklist-1" class="nav-link" data-scroll-target="#reporting-checklist-1">Reporting checklist</a></li>
   </ul></li>
   <li><a href="#overall-checklist" id="toc-overall-checklist" class="nav-link" data-scroll-target="#overall-checklist"><span class="header-section-number">12.4</span> Overall checklist</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/masurp/thesis-guide-masur/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./thesis-structure.html">Writing Your Thesis</a></li><li class="breadcrumb-item"><a href="./writing-method.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Method Chapter</span></a></li></ol></nav>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./thesis-structure.html">Writing Your Thesis</a></li><li class="breadcrumb-item"><a href="./writing-method.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Method Chapter</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Method Chapter</span></h1>
 </div>
@@ -402,8 +570,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="quantitative-research-survey-and-experiment" class="level2" data-number="12.1">
 <h2 data-number="12.1" class="anchored" data-anchor-id="quantitative-research-survey-and-experiment"><span class="header-section-number">12.1</span> Quantitative research (survey and experiment)</h2>
-<section id="sample-and-participants" class="level3" data-number="12.1.1">
-<h3 data-number="12.1.1" class="anchored" data-anchor-id="sample-and-participants"><span class="header-section-number">12.1.1</span> Sample and Participants</h3>
+<section id="sample-and-participants" class="level3">
+<h3 class="anchored" data-anchor-id="sample-and-participants">Sample and Participants</h3>
 <ul>
 <li>Method of <strong>recruitment</strong> (convenience sampling, snowballing - How were participants recruited?)</li>
 <li><strong>Sample size</strong>, including justification (a priori power analysis — see below)</li>
@@ -413,7 +581,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p><strong>Example:</strong></p>
 <blockquote class="blockquote">
-<p><em>“Participants were recruited via Prolific Academic. A power analysis based on an expected small-to-medium effect (r = .20, α = .05, power = .80) indicated a required sample of N = 197. A total of 231 participants were recruited. After excluding 19 participants who failed two or more attention checks and 12 who completed the survey in under four minutes, the final sample consisted of N = 200 participants (54% female; M<sub>age</sub> = 29.8, SD = 7.6, range: 18–61; 51% with a university degree).”</em></p>
+<p>“Participants were recruited via Prolific Academic. A power analysis based on an expected small-to-medium effect (r = .20, α = .05, power = .80) indicated a required sample of N = 197. A total of 231 participants were recruited. After excluding 19 participants who failed two or more attention checks and 12 who completed the survey in under four minutes, the final sample consisted of N = 200 participants (54% female; M<sub>age</sub> = 29.8, SD = 7.6, range: 18–61; 51% with a university degree).”</p>
 </blockquote>
 <section id="a-priori-power-analysis" class="level4">
 <h4 class="anchored" data-anchor-id="a-priori-power-analysis">A priori power analysis</h4>
@@ -476,13 +644,13 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p><strong>Reporting:</strong> Report the expected effect size and its justification, α, desired power, the resulting <em>N</em>, and the software used:</p>
 <blockquote class="blockquote">
-<p><em>“Based on prior work by Masur et al.&nbsp;(2021), who found a moderate effect of peer disclosure on disclosure intentions (β = .24), we expected a small-to-medium effect (r = .20). A power analysis (α = .05, power = .80) indicated a required sample of N = 197 (calculated using the <code>pwr</code> package in R; Champely, 2020).”</em></p>
+<p>“Based on prior work by Masur et al.&nbsp;(2021), who found a moderate effect of peer disclosure on disclosure intentions (β = .24), we expected a small-to-medium effect (r = .20). A power analysis (α = .05, power = .80) indicated a required sample of N = 197 (calculated using the <code>pwr</code> package in R; Champely, 2020).”</p>
 </blockquote>
 <p>For the R code to run the power analysis, see the <a href="./r-resources.html">R for Data Analysis</a> chapter. For a detailed conceptual introduction, see <a href="https://philippmasur.de/2024/05/28/what-is-statistical-power-and-how-can-i-conduct-power-analysis-in-r/">this blog post</a>.</p>
 </section>
 </section>
-<section id="design" class="level3" data-number="12.1.2">
-<h3 data-number="12.1.2" class="anchored" data-anchor-id="design"><span class="header-section-number">12.1.2</span> Design</h3>
+<section id="design" class="level3">
+<h3 class="anchored" data-anchor-id="design">Design</h3>
 <ul>
 <li>State the <strong>type of design</strong> clearly: survey, experiment, between-subjects, within-subjects, mixed</li>
 <li>Describe the <strong>task</strong> if there was one (e.g., <em>“Participants were exposed to a news article and then completed a questionnaire”</em>)</li>
@@ -490,8 +658,8 @@ ul.task-list li input[type="checkbox"] {
 <li>For experiments: describe factors and conditions clearly using design notation (e.g., <em>“a 2 [logo color: red, blue] × 2 [medium: TV, newspaper] between-subjects design”</em>), and confirm randomization</li>
 </ul>
 </section>
-<section id="procedure" class="level3" data-number="12.1.3">
-<h3 data-number="12.1.3" class="anchored" data-anchor-id="procedure"><span class="header-section-number">12.1.3</span> Procedure</h3>
+<section id="procedure" class="level3">
+<h3 class="anchored" data-anchor-id="procedure">Procedure</h3>
 <p>Describe in <strong>chronological order</strong>:</p>
 <ul>
 <li>What participants were exposed to (especially condition differences in experiments)</li>
@@ -499,15 +667,15 @@ ul.task-list li input[type="checkbox"] {
 <li>Key instructions given (purpose of study, debriefing)</li>
 </ul>
 </section>
-<section id="materials" class="level3" data-number="12.1.4">
-<h3 data-number="12.1.4" class="anchored" data-anchor-id="materials"><span class="header-section-number">12.1.4</span> Materials</h3>
+<section id="materials" class="level3">
+<h3 class="anchored" data-anchor-id="materials">Materials</h3>
 <ul>
 <li>Describe <strong>experimental stimuli</strong> or materials, including exact differences between conditions</li>
 <li>All materials must be provided in the appendix (or even in the text itself if it helps the reader)</li>
 </ul>
 </section>
-<section id="measures" class="level3" data-number="12.1.5">
-<h3 data-number="12.1.5" class="anchored" data-anchor-id="measures"><span class="header-section-number">12.1.5</span> Measures</h3>
+<section id="measures" class="level3">
+<h3 class="anchored" data-anchor-id="measures">Measures</h3>
 <p>For each variable, report:</p>
 <ul>
 <li>Variable name (in <strong>bold</strong> or <em>italics</em>)</li>
@@ -545,12 +713,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="content-analysis" class="level2" data-number="12.2">
 <h2 data-number="12.2" class="anchored" data-anchor-id="content-analysis"><span class="header-section-number">12.2</span> Content analysis</h2>
 <p>A content analysis method chapter is structured similarly to a survey/experiment chapter but with different building blocks. The core sections below should appear in this order.</p>
-<section id="research-design" class="level3" data-number="12.2.1">
-<h3 data-number="12.2.1" class="anchored" data-anchor-id="research-design"><span class="header-section-number">12.2.1</span> Research design</h3>
+<section id="research-design" class="level3">
+<h3 class="anchored" data-anchor-id="research-design">Research design</h3>
 <p>State explicitly that this is a content analysis and whether it is <strong>manual</strong>, <strong>automated</strong>, or <strong>hybrid</strong> (e.g., automated classification with a human-validated subsample). Briefly state the purpose: what is being classified and why.</p>
 </section>
-<section id="corpus-and-sampling" class="level3" data-number="12.2.2">
-<h3 data-number="12.2.2" class="anchored" data-anchor-id="corpus-and-sampling"><span class="header-section-number">12.2.2</span> Corpus and sampling</h3>
+<section id="corpus-and-sampling" class="level3">
+<h3 class="anchored" data-anchor-id="corpus-and-sampling">Corpus and sampling</h3>
 <p>Describe how the corpus was assembled. Be precise:</p>
 <ul>
 <li><strong>Sources</strong>: which platforms, outlets, archives, or datasets</li>
@@ -561,8 +729,8 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Replication</strong>: state whether the corpus is shareable (and if not, why — e.g., platform ToS)</li>
 </ul>
 </section>
-<section id="unit-of-analysis" class="level3" data-number="12.2.3">
-<h3 data-number="12.2.3" class="anchored" data-anchor-id="unit-of-analysis"><span class="header-section-number">12.2.3</span> Unit of analysis</h3>
+<section id="unit-of-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="unit-of-analysis">Unit of analysis</h3>
 <p>State explicitly what is being coded — this is a frequent gap in MA theses. Common units:</p>
 <ul>
 <li><strong>Document level</strong>: full article, full post, full video</li>
@@ -572,8 +740,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>Justify the choice: the unit should match the granularity of your construct (e.g., if you study “stance toward a policy,” the sentence may be more appropriate than the article).</p>
 </section>
-<section id="coding-approach" class="level3" data-number="12.2.4">
-<h3 data-number="12.2.4" class="anchored" data-anchor-id="coding-approach"><span class="header-section-number">12.2.4</span> Coding approach</h3>
+<section id="coding-approach" class="level3">
+<h3 class="anchored" data-anchor-id="coding-approach">Coding approach</h3>
 <p>Describe the analytical procedure. <strong>Manual</strong> and <strong>automated</strong> approaches have different reporting requirements.</p>
 <section id="manual-coding" class="level4">
 <h4 class="anchored" data-anchor-id="manual-coding">Manual coding</h4>
@@ -653,8 +821,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </section>
 </section>
-<section id="reliability-and-validation" class="level3" data-number="12.2.5">
-<h3 data-number="12.2.5" class="anchored" data-anchor-id="reliability-and-validation"><span class="header-section-number">12.2.5</span> Reliability and validation</h3>
+<section id="reliability-and-validation" class="level3">
+<h3 class="anchored" data-anchor-id="reliability-and-validation">Reliability and validation</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -684,15 +852,15 @@ ul.task-list li input[type="checkbox"] {
 <p>Report reliability <strong>per category</strong>, not as an aggregate — categories often differ substantially in difficulty.</p>
 <p><strong>Example (manual content analysis):</strong></p>
 <blockquote class="blockquote">
-<p><em>“We conducted a manual content analysis of N = 800 Instagram posts collected via the CrowdTangle API between January and March 2025. The unit of analysis was the individual post (image + caption). Two trained coders independently coded all posts using a codebook developed through three iterative pilot rounds (see Appendix B). Twenty percent of the sample (n = 160) was double-coded to assess intercoder reliability. Krippendorff’s α was .82 for frame type, .76 for affective tone, and .91 for the presence of a call to action — all above the conventional threshold of .70 (Krippendorff, 2018). Disagreements on the remaining 80% were resolved through discussion between the two coders.”</em></p>
+<p>“We conducted a manual content analysis of N = 800 Instagram posts collected via the CrowdTangle API between January and March 2025. The unit of analysis was the individual post (image + caption). Two trained coders independently coded all posts using a codebook developed through three iterative pilot rounds (see Appendix B). Twenty percent of the sample (n = 160) was double-coded to assess intercoder reliability. Krippendorff’s α was .82 for frame type, .76 for affective tone, and .91 for the presence of a call to action — all above the conventional threshold of .70 (Krippendorff, 2018). Disagreements on the remaining 80% were resolved through discussion between the two coders.”</p>
 </blockquote>
 <p><strong>Example (automated content analysis):</strong></p>
 <blockquote class="blockquote">
-<p><em>“Posts were classified for the presence of misinformation cues using a fine-tuned RoBERTa-base model. A gold-standard validation set of n = 500 posts was hand-coded by two annotators (κ = .81). The model achieved precision = .84, recall = .79, F1 = .81 on this validation set, indicating acceptable performance for downstream analysis. The training data, prompts, and validation set are available at [OSF link].”</em></p>
+<p>“Posts were classified for the presence of misinformation cues using a fine-tuned RoBERTa-base model. A gold-standard validation set of n = 500 posts was hand-coded by two annotators (κ = .81). The model achieved precision = .84, recall = .79, F1 = .81 on this validation set, indicating acceptable performance for downstream analysis. The training data, prompts, and validation set are available at [OSF link].”</p>
 </blockquote>
 </section>
-<section id="reporting-checklist" class="level3" data-number="12.2.6">
-<h3 data-number="12.2.6" class="anchored" data-anchor-id="reporting-checklist"><span class="header-section-number">12.2.6</span> Reporting checklist</h3>
+<section id="reporting-checklist" class="level3">
+<h3 class="anchored" data-anchor-id="reporting-checklist">Reporting checklist</h3>
 <ul class="task-list">
 <li><label><input type="checkbox">Research design (manual / automated / hybrid) is stated explicitly</label></li>
 <li><label><input type="checkbox">Corpus sources, date range, and sampling strategy are fully specified</label></li>
@@ -706,8 +874,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="qualitative-research" class="level2" data-number="12.3">
 <h2 data-number="12.3" class="anchored" data-anchor-id="qualitative-research"><span class="header-section-number">12.3</span> Qualitative research</h2>
 <p>A qualitative method chapter is structured around six subsections. Every choice — from the framework to the coding approach — must be supported by <strong>methodological literature</strong> with proper APA citations. Avoid the common mistake of citing only your substantive literature; you also need to ground your methods (Braun &amp; Clarke, Charmaz, Lincoln &amp; Guba, etc.).</p>
-<section id="methodology" class="level3" data-number="12.3.1">
-<h3 data-number="12.3.1" class="anchored" data-anchor-id="methodology"><span class="header-section-number">12.3.1</span> Methodology</h3>
+<section id="methodology" class="level3">
+<h3 class="anchored" data-anchor-id="methodology">Methodology</h3>
 <p>State and justify the qualitative framework you used. The most common in Communication Science MA theses are:</p>
 <table class="caption-top table">
 <colgroup>
@@ -752,8 +920,8 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>State your <strong>epistemological position</strong> briefly (e.g., constructivist, critical realist, interpretivist) if it shapes your analytical choices. For case studies, also justify the case: why this case, why now, why it can speak to your RQ.</p>
 </section>
-<section id="participants-and-sampling" class="level3" data-number="12.3.2">
-<h3 data-number="12.3.2" class="anchored" data-anchor-id="participants-and-sampling"><span class="header-section-number">12.3.2</span> Participants and sampling</h3>
+<section id="participants-and-sampling" class="level3">
+<h3 class="anchored" data-anchor-id="participants-and-sampling">Participants and sampling</h3>
 <ul>
 <li><strong>Recruitment</strong>: how and where participants were recruited (e.g., snowballing via networks, social media advertisements, organisational gatekeepers)</li>
 <li><strong>Sampling strategy</strong>: name and justify it — <strong>purposive</strong> (selected for relevant characteristics), <strong>theoretical</strong> (selected to develop emerging concepts in GT), <strong>maximum variation</strong> (diverse cases), or <strong>snowball</strong></li>
@@ -775,8 +943,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="data-collection" class="level3" data-number="12.3.3">
-<h3 data-number="12.3.3" class="anchored" data-anchor-id="data-collection"><span class="header-section-number">12.3.3</span> Data collection</h3>
+<section id="data-collection" class="level3">
+<h3 class="anchored" data-anchor-id="data-collection">Data collection</h3>
 <p>Describe the method of data collection in concrete, replicable detail:</p>
 <ul>
 <li><strong>Method</strong>: semi-structured interviews, focus groups, participant observation, document analysis, AI-conducted interviews (an emerging option — see <a href="https://philippmasur.de">Masur’s wiki on AI as interviewer</a> for considerations)</li>
@@ -787,8 +955,8 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Language</strong>: the language interviews were conducted in, and whether/how quotes were translated for the thesis</li>
 </ul>
 </section>
-<section id="data-analysis" class="level3" data-number="12.3.4">
-<h3 data-number="12.3.4" class="anchored" data-anchor-id="data-analysis"><span class="header-section-number">12.3.4</span> Data analysis</h3>
+<section id="data-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="data-analysis">Data analysis</h3>
 <p>Describe the analytical procedure step by step. The level of detail should allow another researcher to follow your reasoning.</p>
 <section id="thematic-analysis-braun-clarke" class="level4">
 <h4 class="anchored" data-anchor-id="thematic-analysis-braun-clarke">Thematic analysis (Braun &amp; Clarke)</h4>
@@ -818,8 +986,8 @@ ul.task-list li input[type="checkbox"] {
 <p>State whether coding was done manually or with software (NVivo, Atlas.ti, MAXQDA, Taguette, Dedoose). Software does not do the analysis — it organises it. State which functions you used (coding, queries, code co-occurrence, visualisations).</p>
 </section>
 </section>
-<section id="trustworthiness-and-reflexivity" class="level3" data-number="12.3.5">
-<h3 data-number="12.3.5" class="anchored" data-anchor-id="trustworthiness-and-reflexivity"><span class="header-section-number">12.3.5</span> Trustworthiness and reflexivity</h3>
+<section id="trustworthiness-and-reflexivity" class="level3">
+<h3 class="anchored" data-anchor-id="trustworthiness-and-reflexivity">Trustworthiness and reflexivity</h3>
 <p>Qualitative work requires explicit discussion of quality criteria. The standard framework is Lincoln &amp; Guba (1985):</p>
 <table class="caption-top table">
 <colgroup>
@@ -859,8 +1027,8 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>Include a brief <strong>reflexivity statement</strong>: who you are in relation to the topic, what assumptions you brought to the analysis, and how this might have shaped your interpretation. This is not optional in most qualitative traditions.</p>
 </section>
-<section id="ethical-considerations" class="level3" data-number="12.3.6">
-<h3 data-number="12.3.6" class="anchored" data-anchor-id="ethical-considerations"><span class="header-section-number">12.3.6</span> Ethical considerations</h3>
+<section id="ethical-considerations" class="level3">
+<h3 class="anchored" data-anchor-id="ethical-considerations">Ethical considerations</h3>
 <p>Qualitative data are often intimate or identifiable. State explicitly:</p>
 <ul>
 <li>Ethics approval (committee, reference number)</li>
@@ -871,11 +1039,11 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p><strong>Example:</strong></p>
 <blockquote class="blockquote">
-<p><em>“We conducted semi-structured interviews with 17 young adults (aged 18–28) about their experiences with algorithmic content curation on TikTok. Participants were recruited via purposive sampling on Instagram and through university networks; inclusion criteria were daily TikTok use and willingness to discuss their feed. Interviews were conducted in Dutch via Zoom between February and April 2025, lasted on average 58 minutes (range: 41–82), and were audio-recorded with participant consent. Recordings were transcribed verbatim using Amberscript and manually corrected. Data were analysed following Braun and Clarke’s (2022) six-phase reflexive thematic analysis, with a hybrid inductive/deductive coding approach in Atlas.ti 23. Two researchers independently coded the first three interviews and discussed discrepancies before continuing individually. Quotes used in the results were translated to English and pseudonymised (R01–R17). The study was approved by the VU Amsterdam Ethics Committee (ref. 2025-CW-0142).”</em></p>
+<p>“We conducted semi-structured interviews with 17 young adults (aged 18–28) about their experiences with algorithmic content curation on TikTok. Participants were recruited via purposive sampling on Instagram and through university networks; inclusion criteria were daily TikTok use and willingness to discuss their feed. Interviews were conducted in Dutch via Zoom between February and April 2025, lasted on average 58 minutes (range: 41–82), and were audio-recorded with participant consent. Recordings were transcribed verbatim using Amberscript and manually corrected. Data were analysed following Braun and Clarke’s (2022) six-phase reflexive thematic analysis, with a hybrid inductive/deductive coding approach in Atlas.ti 23. Two researchers independently coded the first three interviews and discussed discrepancies before continuing individually. Quotes used in the results were translated to English and pseudonymised (R01–R17). The study was approved by the VU Amsterdam Ethics Committee (ref. 2025-CW-0142).”</p>
 </blockquote>
 </section>
-<section id="reporting-checklist-1" class="level3" data-number="12.3.7">
-<h3 data-number="12.3.7" class="anchored" data-anchor-id="reporting-checklist-1"><span class="header-section-number">12.3.7</span> Reporting checklist</h3>
+<section id="reporting-checklist-1" class="level3">
+<h3 class="anchored" data-anchor-id="reporting-checklist-1">Reporting checklist</h3>
 <ul class="task-list">
 <li><label><input type="checkbox">Methodological framework is named and justified with appropriate references</label></li>
 <li><label><input type="checkbox">Sampling strategy is named (purposive, theoretical, snowball, maximum variation) and justified</label></li>
@@ -901,8 +1069,80 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 </main> <!-- /main -->
+<script>
+// Quarto remembers the dark/light toggle in localStorage only over http(s). On
+// file:// URLs (opening _site/*.html directly) it deliberately forgets it, so
+// every new page starts light again. Persist it there too, under Quarto's own
+// key. This include sits before Quarto's script, so the setTimeout lets Quarto's
+// DOMContentLoaded handler, which defines the toggle, run first.
+(function () {
+  if (window.location.protocol !== "file:") return;
+  var KEY = "quarto-color-scheme";
+  window.document.addEventListener("DOMContentLoaded", function () { setTimeout(function () {
+    var toggle = window.quartoToggleColorScheme;
+    if (!toggle) return;
+    // On file:// Quarto starts every page in the default (light) scheme.
+    var dark = false;
+    try { dark = window.localStorage.getItem(KEY) === "alternate"; } catch (e) {}
+    if (dark) toggle();
+    window.quartoToggleColorScheme = function () {
+      toggle();
+      dark = !dark;
+      try { window.localStorage.setItem(KEY, dark ? "alternate" : "default"); } catch (e) {}
+    };
+  }, 0); });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -975,11 +1215,30 @@ ul.task-list li input[type="checkbox"] {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -993,10 +1252,72 @@ ul.task-list li input[type="checkbox"] {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
             // default icon
             link.classList.add("external");
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1010,6 +1331,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1172,44 +1494,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1308,7 +1640,10 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./writing-intro-theory.html" class="pagination-link" aria-label="Introduction &amp; Theory Chapter">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Introduction &amp; Theory Chapter</span></span>
@@ -1345,4 +1680,5 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>
